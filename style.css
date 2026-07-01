@@ -1,0 +1,260 @@
+/* ==========================================================================
+   DESIGN SYSTEM VARIABLE DICTIONARY & DESIGN TOKENS
+   ========================================================================== */
+   :root {
+    --bg-dash-base: #090d16;
+    --bg-dash-surface: #121824;
+    --bg-dash-elevated: #1c2333;
+    --border-dash: #242f47;
+    --accent-dash: #3b82f6;
+    --accent-dash-hover: #2563eb;
+    --text-dash-main: #ffffff;
+    --text-dash-sub: #94a3b8;
+    --text-dash-muted: #64748b;
+    --color-success: #10b981;
+    --color-warning: #f59e0b;
+    --color-danger: #ef4444;
+    --radius-dash: 12px;
+}
+
+* { 
+    box-sizing: border-box; 
+    margin: 0; 
+    padding: 0; 
+    font-family: 'Segoe UI', system-ui, sans-serif;
+}
+
+body { 
+    background-color: var(--bg-dash-base); 
+    color: var(--text-dash-sub); 
+    min-height: 100vh; 
+    overflow-x: hidden;
+}
+
+.dashboard-wrapper { 
+    display: flex; 
+    width: 100vw; 
+    min-height: 100vh;
+}
+
+/* ==========================================================================
+   SIDEBAR COMPONENTS DESIGN
+   ========================================================================== */
+.sidebar { 
+    width: 260px; 
+    background-color: var(--bg-dash-surface); 
+    border-right: 1px solid var(--border-dash); 
+    display: flex; 
+    flex-direction: column; 
+    transition: all 0.3s ease;
+    flex-shrink: 0;
+    z-index: 100;
+}
+
+.sidebar.collapsed { margin-left: -260px; }
+
+.sidebar-header { 
+    padding: 25px; 
+    display: flex; 
+    align-items: center; 
+    gap: 12px; 
+    border-bottom: 1px solid var(--border-dash);
+}
+
+.logo-icon { font-size: 22px; color: var(--accent-dash); }
+.logo-text { font-weight: 700; font-size: 16px; color: var(--text-dash-main); letter-spacing: 1px; }
+
+.sidebar-nav { display: flex; flex-direction: column; gap: 6px; padding: 20px 15px; }
+
+.nav-item { 
+    background: transparent; border: none; text-align: left; display: flex; align-items: center; gap: 12px; 
+    padding: 12px 16px; color: var(--text-dash-sub); text-decoration: none; border-radius: 8px; 
+    font-size: 14px; font-weight: 600; cursor: pointer; transition: all 0.2s;
+}
+
+.nav-item:hover { background-color: var(--bg-dash-elevated); color: var(--text-dash-main); }
+.nav-item.active { 
+    background-color: rgba(59, 130, 246, 0.08); color: var(--accent-dash); 
+    border-left: 4px solid var(--accent-dash); border-radius: 0 8px 8px 0; padding-left: 12px;
+}
+
+/* ==========================================================================
+   WORKSPACE AND CONTROL HEADERS
+   ========================================================================== */
+.main-content { flex-grow: 1; min-width: 0; display: flex; flex-direction: column; }
+
+.dash-header { 
+    background-color: var(--bg-dash-surface); padding: 15px 30px; border-bottom: 1px solid var(--border-dash); 
+    display: flex; justify-content: space-between; align-items: center; gap: 20px;
+}
+
+.header-left, .header-right { display: flex; align-items: center; gap: 15px; }
+.header-left h2 { font-size: 18px; color: var(--text-dash-main); font-weight: 700; }
+
+.header-action-btn { 
+    background: var(--bg-dash-elevated); border: 1px solid var(--border-dash); color: var(--text-dash-main); 
+    width: 36px; height: 36px; border-radius: 8px; cursor: pointer; display: flex; align-items: center; justify-content: center;
+}
+
+.timeframe-selector select { 
+    background: var(--bg-dash-elevated); border: 1px solid var(--border-dash); padding: 8px 14px; 
+    border-radius: 8px; color: var(--text-dash-main); outline: none; font-weight: 600; cursor: pointer; font-size: 13px;
+}
+
+.currency-token { font-weight: 700; color: var(--color-success); font-size: 12px; }
+
+/* ==========================================================================
+   METRIC HUD AND SPLIT GRID SYSTEM
+   ========================================================================== */
+.metrics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 25px; padding: 30px; }
+
+.metric-card { 
+    background-color: var(--bg-dash-surface); border: 1px solid var(--border-dash); border-radius: var(--radius-dash); 
+    padding: 25px; display: flex; flex-direction: column; gap: 12px;
+}
+
+.card-top { display: flex; justify-content: space-between; align-items: center; }
+.card-top small { font-size: 12px; font-weight: 700; text-transform: uppercase; color: var(--text-dash-muted); }
+
+.stat-value { font-size: 28px; font-weight: 700; color: var(--text-dash-main); }
+.stat-trend { font-size: 12px; font-weight: 600; display: flex; align-items: center; gap: 4px; }
+.stat-trend.positive { color: var(--color-success); }
+.stat-trend.standard { color: var(--text-dash-muted); }
+
+.data-split-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; padding: 0 30px 30px 30px; }
+@media (max-width: 950px) { .data-split-grid { grid-template-columns: 1fr; } }
+
+.data-card { 
+    background-color: var(--bg-dash-surface); border: 1px solid var(--border-dash); border-radius: var(--radius-dash); 
+    padding: 25px; display: flex; flex-direction: column; gap: 20px;
+}
+
+.data-card-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-dash); padding-bottom: 15px; }
+.data-card-header h3 { font-size: 15px; font-weight: 700; color: var(--text-dash-main); }
+
+/* ==========================================================================
+   DYNAMIC PANE COMPONENT MECHANICS
+   ========================================================================== */
+.view-pane { display: none; flex-direction: column; width: 100%; }
+.view-pane.active { display: flex; }
+.pane-padded-area { padding: 30px; display: flex; flex-direction: column; gap: 25px; }
+.action-bar { display: flex; justify-content: space-between; align-items: center; }
+
+/* ==========================================================================
+   PRODUCT ROWS & PRODUCT CARDS
+   ========================================================================== */
+.product-list-wrapper { display: flex; flex-direction: column; gap: 12px; }
+.product-row { 
+    display: flex; justify-content: space-between; align-items: center; background: var(--bg-dash-base); 
+    padding: 12px 16px; border-radius: 8px; border: 1px solid var(--border-dash);
+}
+.product-info { display: flex; flex-direction: column; gap: 4px; }
+.product-info strong { font-size: 14px; color: var(--text-dash-main); }
+.prod-badge { font-size: 10px; font-weight: 700; text-transform: uppercase; padding: 2px 8px; border-radius: 4px; width: max-content; }
+.prod-badge.supplements { background: rgba(239, 68, 68, 0.1); color: var(--color-danger); }
+.prod-badge.gear { background: rgba(59, 130, 246, 0.1); color: var(--accent-dash); }
+
+.product-sales-metric { text-align: right; display: flex; flex-direction: column; gap: 2px; }
+.product-sales-metric strong { font-size: 14px; color: var(--text-dash-main); }
+.product-sales-metric small { font-size: 11px; color: var(--text-dash-muted); }
+
+.grid-table-container { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
+.merch-manage-card { 
+    background: var(--bg-dash-surface); border: 1px solid var(--border-dash); border-radius: 10px; 
+    padding: 20px; display: flex; flex-direction: column; gap: 15px;
+}
+.card-head-row { display: flex; justify-content: space-between; align-items: flex-start; }
+.merch-manage-card h4 { font-size: 15px; color: var(--text-dash-main); line-height: 1.4; }
+.card-details-row { 
+    display: grid; grid-template-columns: 1fr 1fr; gap: 10px; background: var(--bg-dash-base); 
+    padding: 12px; border-radius: 6px; font-size: 12px; border: 1px solid var(--border-dash);
+}
+.card-details-row div { display: flex; flex-direction: column; gap: 2px; }
+.card-details-row span { color: var(--text-dash-muted); font-size: 10px; text-transform: uppercase; font-weight: 700; }
+.card-details-row strong { color: var(--text-dash-main); }
+.card-actions-row { display: flex; gap: 10px; margin-top: 5px; }
+.card-actions-row button { 
+    flex: 1; padding: 8px; font-size: 12px; font-weight: 600; border-radius: 6px; cursor: pointer; 
+    background: var(--bg-dash-elevated); border: 1px solid var(--border-dash); color: var(--text-dash-main);
+}
+
+/* ==========================================================================
+   GYM MATERIALS DISPLAY LAYOUT CARDS WITH IMAGES
+   ========================================================================== */
+.equipment-split-layout { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 30px; }
+.equipment-display-card { background: var(--bg-dash-surface); border: 1px solid var(--border-dash); border-radius: var(--radius-dash); overflow: hidden; display: flex; flex-direction: column; }
+.image-frame { width: 100%; height: 220px; background: #0c101b; overflow: hidden; position: relative; border-bottom: 1px solid var(--border-dash); }
+.image-frame img { width: 100%; height: 100%; object-fit: cover; filter: brightness(0.85) contrast(1.1); transition: transform 0.3s ease; }
+.equipment-display-card:hover .image-frame img { transform: scale(1.04); }
+.equipment-details { padding: 25px; display: flex; flex-direction: column; gap: 12px; }
+.equipment-details h4 { font-size: 17px; color: var(--text-dash-main); font-weight: 700; }
+.equipment-details p { font-size: 13px; color: var(--text-dash-sub); line-height: 1.5; }
+.equipment-pricing-ledger { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; border-top: 1px solid var(--border-dash); padding-top: 15px; }
+.ledger-row { display: flex; justify-content: space-between; font-size: 12px; padding: 4px 0; }
+.ledger-row span { color: var(--text-dash-muted); font-weight: 600; }
+.ledger-row strong { color: var(--color-success); font-weight: 700; }
+
+/* ==========================================================================
+   DATA TABLES AND TERMINALS
+   ========================================================================== */
+.table-scroller { overflow-x: auto; width: 100%; border: 1px solid var(--border-dash); border-radius: 8px; background: var(--bg-dash-surface); }
+.dashboard-table { width: 100%; border-collapse: collapse; text-align: left; font-size: 14px; }
+.dashboard-table th { background: var(--bg-dash-elevated); color: var(--text-dash-main); font-weight: 700; padding: 14px 18px; border-bottom: 1px solid var(--border-dash); }
+.dashboard-table td { padding: 14px 18px; border-bottom: 1px solid var(--border-dash); color: var(--text-dash-sub); vertical-align: middle; }
+.status-tag { display: inline-block; padding: 4px 10px; font-size: 11px; font-weight: 700; border-radius: 20px; text-transform: uppercase; }
+.status-tag.active { background: rgba(16, 185, 129, 0.1); color: var(--color-success); }
+.status-tag.frozen { background: rgba(245, 158, 11, 0.1); color: var(--color-warning); }
+
+.log-stream { display: flex; flex-direction: column; gap: 10px; }
+.log-item { background: var(--bg-dash-base); border-left: 3px solid var(--accent-dash); padding: 10px 14px; font-size: 12px; display: flex; justify-content: space-between; align-items: center; }
+.log-msg { color: var(--text-dash-main); }
+.log-time { color: var(--accent-dash); font-family: monospace; font-weight: 700; }
+/* ==========================================================================
+   UPDATED WORKSPACE SCROLL ENGINE MECHANICS
+   ========================================================================== */
+
+   .main-content { 
+    flex-grow: 1;                 
+    min-width: 0;                 
+    height: 100vh;                /* Locks the main pane precisely to the viewport window size */
+    display: flex;                
+    flex-direction: column;       
+    overflow: hidden;             /* Prevents the outer body framework from double-scrolling */
+}
+
+/* Outer layout wrapper container for screen panes */
+.view-pane { 
+    display: none;                
+    flex-direction: column;       
+    width: 100%;                  
+    height: 100%;                 /* Consumes remaining master framework area dimensions */
+    overflow-y: auto;             /* Activates native hardware-accelerated vertical scrollbars */
+    overflow-x: hidden;           /* Clean containment rule eliminating horizontal layout blowouts */
+    padding-bottom: 60px;         /* Visual clearance buffer ensuring content doesn't hit screen floors */
+    -webkit-overflow-scrolling: touch; /* Smooth inertia momentum scrolling optimized for mobile web viewports */
+}
+
+.view-pane.active { 
+    display: flex;                
+}
+
+/* ==========================================================================
+   RE-ENGINEERED SCROLLABLE HARDWARE LAYOUT GRID
+   ========================================================================== */
+.equipment-split-layout { 
+    display: grid; 
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); 
+    gap: 30px; 
+    width: 100%;
+}
+
+/* Individual gym hardware showcase modules layout settings */
+.equipment-display-card { 
+    background: var(--bg-dash-surface); 
+    border: 1px solid var(--border-dash); 
+    border-radius: var(--radius-dash); 
+    overflow: hidden; 
+    display: flex; 
+    flex-direction: column; 
+    height: max-content;          /* Allows inner content blocks to expand cleanly without clipping */
+}

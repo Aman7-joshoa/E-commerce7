@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Joshoa's Gym | E-Commerce</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+<div class="dashboard-wrapper">
+    <aside id="sidebar" class="sidebar">
+        <div class="sidebar-header">
+            <i class="fas fa-dumbbell logo-icon"></i>
+            <span class="logo-text">JOSHOA'S GYM</span>
+        </div>
+        <nav class="sidebar-nav">
+            <button class="nav-item active" data-target="overview"><i class="fas fa-chart-pie"></i> <span data-i18n="menu_overview">Overview Matrix</span></button>
+            <button class="nav-item" data-target="merch"><i class="fas fa-shopping-bag"></i> <span data-i18n="menu_merch">Merch & Inventory</span></button>
+            <button class="nav-item" data-target="equipment"><i class="fas fa-gear"></i> <span data-i18n="menu_materials">Gym Materials</span></button>
+            <button class="nav-item" data-target="memberships"><i class="fas fa-users"></i> <span data-i18n="menu_memberships">Memberships</span></button>
+            <button class="nav-item" data-target="config"><i class="fas fa-cog"></i> <span data-i18n="menu_config">System Config</span></button>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+        <header class="dash-header">
+            <div class="header-left">
+                <button id="sidebar_toggle" class="header-action-btn" aria-label="Toggle Navigation Workspace"><i class="fas fa-bars"></i></button>
+                <h2 id="view_title" data-i18n="menu_overview">Overview Matrix</h2>
+            </div>
+            <div class="header-right">
+                <div class="timeframe-selector">
+                    <select id="language_selector" aria-label="Switch System Language">
+                        <option value="en">English</option>
+                        <option value="am">አማርኛ (Amharic)</option>
+                        <option value="om">Afaan Oromoo</option>
+                        <option value="ti">ትግርኛ (Tigrinya)</option>
+                    </select>
+                </div>
+                <div class="notification-node" id="notification_trigger">
+                    <i class="fas fa-bell"></i>
+                    <span class="notif-alert" id="notif_badge"></span>
+                </div>
+                <div class="user-avatar-block">
+                    <div class="avatar">J</div>
+                    <span>Addis Ababa (ETB)</span>
+                </div>
+            </div>
+        </header>
+
+        <div id="view_overview" class="view-pane active">
+            <section class="metrics-grid">
+                <div class="metric-card">
+                    <div class="card-top"><small data-i18n="stat_revenue_label">Total Gross Revenue</small><span class="currency-token">ETB</span></div>
+                    <strong class="stat-value">552,900.00</strong>
+                    <span class="stat-trend positive"><i class="fas fa-arrow-trend-up"></i> +12.4%</span>
+                </div>
+                <div class="metric-card">
+                    <div class="card-top"><small data-i18n="stat_members_label">Active Memberships</small><i class="fas fa-user-check icon-box blue"></i></div>
+                    <strong class="stat-value">1,248</strong>
+                    <span class="stat-trend positive"><i class="fas fa-arrow-trend-up"></i> +4.2%</span>
+                </div>
+                <div class="metric-card">
+                    <div class="card-top"><small data-i18n="stat_conversion_label">Store Conversion Rate</small><i class="fas fa-shopping-cart icon-box purple"></i></div>
+                    <strong class="stat-value">3.82%</strong>
+                    <span class="stat-trend standard"><i class="fas fa-minus"></i> Stable</span>
+                </div>
+            </section>
+
+            <section class="data-split-grid">
+                <div class="data-card">
+                    <div class="data-card-header"><h3 data-i18n="panel_top_products">Top Selling Store Inventory</h3></div>
+                    <div class="product-list-wrapper">
+                        <div class="product-row">
+                            <div class="product-info"><strong>Whey Protein Isolate</strong><span class="prod-badge supplements" data-i18n="badge_supps">Supplements</span></div>
+                            <div class="product-sales-metric"><strong>4,200 ETB</strong><small>124 Sold</small></div>
+                        </div>
+                        <div class="product-row">
+                            <div class="product-info"><strong>Strapped Lifting Gloves</strong><span class="prod-badge gear" data-i18n="badge_gear">Gear</span></div>
+                            <div class="product-sales-metric"><strong>1,150 ETB</strong><small>89 Sold</small></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="data-card">
+                    <div class="data-card-header">
+                        <h3 data-i18n="panel_live_logs">Live Action Register</h3>
+                        <div class="live-tag"><span class="live-dot"></span> Live</div>
+                    </div>
+                    <div class="log-stream">
+                        <div class="log-item"><span class="log-msg">New Registration: Abebe B.</span><span class="log-time">23:14</span></div>
+                        <div class="log-item"><span class="log-msg">POS Transaction: Whey 1kg</span><span class="log-time">23:08</span></div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <div id="view_merch" class="view-pane">
+            <section class="pane-padded-area">
+                <div class="action-bar">
+                    <h3 data-i18n="panel_top_products">Store Master Inventory</h3>
+                    <button class="primary-action-btn"><i class="fas fa-plus"></i> <span data-i18n="btn_add_product">Add Product</span></button>
+                </div>
+                <div class="grid-table-container">
+                    <div class="merch-manage-card">
+                        <div class="card-head-row">
+                            <h4>Creatine Monohydrate (500g)</h4>
+                            <span class="prod-badge supplements" data-i18n="badge_supps">Supplements</span>
+                        </div>
+                        <div class="card-details-row">
+                            <div><span>Price</span><strong>2,850 ETB</strong></div>
+                            <div><span>Stock</span><strong>42 Units</strong></div>
+                        </div>
+                        <div class="card-actions-row">
+                            <button><i class="fas fa-edit"></i> Edit</button>
+                            <button><i class="fas fa-trash"></i> Delete</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <div id="view_equipment" class="view-pane">
+            <section class="pane-padded-area">
+                <div class="action-bar">
+                    <h3 data-i18n="menu_materials">Gym Materials Procurement Guide</h3>
+                </div>
+                
+                <div class="equipment-split-layout">
+                    <div class="equipment-display-card">
+                        <div class="image-frame">
+                            <img src="http://powerblock.com/cdn/shop/articles/CBP06738-cropped-scaled_520x500_fc3c8ac1-8878-4259-9981-c5870e587e17.jpg?v=1757951746" alt="Free weights dumbbell station">
+                        </div>
+                        <div class="equipment-details">
+                            <span class="prod-badge gear" data-i18n="badge_gear">Gear</span>
+                            <h4 data-i18n="eq_weights_title">Foundational Dumbbells & Olympic Plates</h4>
+                            <p data-i18n="eq_weights_desc">Premium rubber hex variants, standard bars, and calibrated bumper stacks.</p>
+                            <div class="equipment-pricing-ledger">
+                                <div class="ledger-row"><span>Dumbbell Set (2.5 - 25kg)</span><strong>35,000 - 55,000 ETB</strong></div>
+                                <div class="ledger-row"><span>Olympic Barbell (20kg)</span><strong>14,000 - 22,000 ETB</strong></div>
+                                <div class="ledger-row"><span>Bumper Plates (Per KG)</span><strong>240 - 350 ETB</strong></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="equipment-display-card">
+                        <div class="image-frame">
+                            <img src="https://truefitness.com/wp-content/uploads/2024/08/Selectorized-HERO-Mobile.jpg" alt="Selectorized Gym Stack Machines">
+                        </div>
+                        <div class="equipment-details">
+                            <span class="prod-badge supplements" data-i18n="menu_materials">Machines</span>
+                            <h4 data-i18n="eq_machines_title">Biomechanical Selectorized Stations</h4>
+                            <p data-i18n="eq_machines_desc">Pin-selected isolation plates, heavy-gauge steel cables, and industrial pulleys.</p>
+                            <div class="equipment-pricing-ledger">
+                                <div class="ledger-row"><span>Functional Cable Jungle</span><strong>180,000 - 320,000 ETB</strong></div>
+                                <div class="ledger-row"><span>Leg Press Assembly</span><strong>120,000 - 250,000 ETB</strong></div>
+                                <div class="ledger-row"><span>Chest Press / Lat Station</span><strong>85,000 - 160,000 ETB</strong></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <div id="view_memberships" class="view-pane">
+            <section class="pane-padded-area">
+                <h3 data-i18n="menu_memberships">Gym Membership Registration Roster</h3>
+                <div class="table-scroller">
+                    <table class="dashboard-table">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Plan Type</th>
+                                <th>Status</th>
+                                <th>Total Paid</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Kebede Chala</strong></td>
+                                <td>Monthly Vip</td>
+                                <td><span class="status-tag active">Active</span></td>
+                                <td><strong>3,500 ETB</strong></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Selam</strong></td>
+                                <td>Standard Card</td>
+                                <td><span class="status-tag frozen">Frozen</span></td>
+                                <td><strong>1,800 ETB</strong></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+
+        <div id="view_config" class="view-pane">
+            <section class="pane-padded-area max-width-form">
+                <h3 data-i18n="menu_config">System Variable Adjustments</h3>
+                <form class="config-grid-form" onsubmit="event.preventDefault();">
+                    <div class="form-row">
+                        <label>Facility Namespace</label>
+                        <input type="text" value="Joshoa's Gym Addis Ababa">
+                    </div>
+                    <div class="form-row">
+                        <label>Base Currency Lock</label>
+                        <input type="text" value="ETB (የኢትዮጵያ ብር)" disabled>
+                    </div>
+                    <button type="submit" class="primary-action-btn">Commit Configuration</button>
+                </form>
+            </section>
+        </div>
+    </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
